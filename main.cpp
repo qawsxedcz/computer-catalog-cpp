@@ -1,209 +1,214 @@
+
 #include <iostream>
 #include <string>
-#include <windows.h>
 #include <fstream>
 #include <vector>
 using namespace std;
 
-struct computers
-    {
-        string model;
-        string cpu;
-        int ram;
-        int price;
-    };
+struct Computer {
+    string model;
+    string cpu;
+    int ram;
+    int price;
+};
 
-const int PowerRam = 16; //сильная конфигурация
+const int PowerRam = 16; // Powerful configuration
 
 
-void AddNewPC(vector<computers> &pc) {
-    computers temp;
+void addNewPC(vector<Computer>& computers) {
+    Computer temp;
 
-    cout << "Введите модель: ";
+    cout << "Enter model: ";
     cin >> temp.model;
 
-    cout << "Введите процессор: ";
+    cout << "Enter processor: ";
     cin >> temp.cpu;
 
-    cout << "Введите количество ОЗУ: ";
+    cout << "Enter RAM amount: ";
     cin >> temp.ram;
 
-    cout << "Введите цену: ";
+    cout << "Enter price: ";
     cin >> temp.price;
 
-    pc.push_back(temp);
-    cout << "Компьютер добавлен.";
+    computers.push_back(temp);
+    cout << "Computer added successfully.";
 }
 
-void RemovePC(vector<computers> &pc) {
-    if (pc.empty()) {
-        cout << "Список компьютеров пуст!";
+void removePC(vector<Computer>& computers) {
+    if (computers.empty()) {
+        cout << "Computer catalog is empty!";
         return;
     }
 
-    cout << "Список компьютеров:\n";
+    cout << "Computer list:\n";
 
-    for (int i = 0; i < pc.size(); i++) {
-        cout << i + 1 << ". " << pc[i].model << endl;
+    for (int i = 0; i < computers.size(); i++) {
+        cout << i + 1 << ". " << computers[i].model << endl;
     }
-    
+
     int index;
 
-    cout << "Введите номер компьютера для удаления: ";
+    cout << "Enter the computer number to remove: ";
     cin >> index;
 
-    if (index >= 1 && index <= pc.size()) {
-        pc.erase(pc.begin() + index - 1);
-        cout << "Компьютер удалён";
+    if (index >= 1 && index <= computers.size()) {
+        computers.erase(computers.begin() + index - 1);
+        cout << "Computer removed successfully.";
     }
-    else cout << "Такого компьюетра не существует!";
+    else {
+        cout << "Computer not found!";
+    }
 }
 
-void ShowAllPC (vector<computers> &pc) {
-    if (pc.empty()) {
-        cout << "Список компьютеров пуст!";
+void showAllPC(vector<Computer>& computers) {
+    if (computers.empty()) {
+        cout << "Computer catalog is empty!";
         return;
     }
 
-    cout << "Список компьютеров:\n";
+    cout << "Computer list:\n";
 
-    for (int i = 0; i < pc.size(); i++) {
-        cout << i + 1 << ". " << "Модель: " << pc[i].model << endl;
-        cout << "Процессор: " << pc[i].cpu << endl;
-        cout << "ОЗУ: " << pc[i].ram << endl;
-        cout << "Цена: " << pc[i].price << endl;
+    for (int i = 0; i < computers.size(); i++) {
+        cout << i + 1 << ". Model: " << computers[i].model << endl;
+        cout << "Processor: " << computers[i].cpu << endl;
+        cout << "RAM: " << computers[i].ram << " GB" << endl;
+        cout << "Price: " << computers[i].price << endl;
     }
-
 }
 
-void SearchCPU (vector<computers> &pc) {
-    if (pc.empty()) {
-        cout << "Список компьютеров пуст!";
+void searchCPU(vector<Computer>& computers) {
+    if (computers.empty()) {
+        cout << "Computer catalog is empty!";
         return;
     }
+
     string search;
 
-    cout << "Введите название процессора: ";
+    cout << "Enter processor name: ";
     cin >> search;
 
     bool found = false;
 
-    for (int i = 0; i < pc.size(); i++) {
-        if (pc[i].cpu == search) {
-            cout << i + 1 << ". " << pc[i].model << endl;;
-            cout << "Процессор: " << pc[i].cpu << endl;
-            cout << "ОЗУ: " << pc[i].ram << endl;
-            cout << "Цена: " << pc[i].price << endl;
+    for (int i = 0; i < computers.size(); i++) {
+        if (computers[i].cpu == search) {
+            cout << i + 1 << ". " << computers[i].model << endl;
+            cout << "Processor: " << computers[i].cpu << endl;
+            cout << "RAM: " << computers[i].ram << " GB" << endl;
+            cout << "Price: " << computers[i].price << endl;
 
             found = true;
         }
     }
+
     if (!found) {
-        cout << "Компьютеры с таким процессором не найдены.";
+        cout << "No computers with this processor were found.";
     }
 }
 
-void SortPrice (vector<computers> &pc) {
-     if (pc.empty()) {
-        cout << "Список компьютеров пуст!";
+void sortPrice(vector<Computer>& computers) {
+    if (computers.empty()) {
+        cout << "Computer catalog is empty!";
         return;
     }
 
-    cout << "Список компьюетров отсортированных по цене:\n";
+    cout << "Computers sorted by price:\n";
 
-    for (int i = 0; i < pc.size(); i++) {
-        for (int j = 0; j < pc.size() - 1 - i; j++) {
-            if (pc[j].price < pc[j + 1].price) {
-                computers temp = pc[j];
-                pc[j] = pc[j + 1];
-                pc[j + 1] = temp;
+    for (int i = 0; i < computers.size(); i++) {
+        for (int j = 0; j < computers.size() - 1 - i; j++) {
+            if (computers[j].price < computers[j + 1].price) {
+                Computer temp = computers[j];
+                computers[j] = computers[j + 1];
+                computers[j + 1] = temp;
             }
         }
     }
 
-    for (int i = 0; i < pc.size(); i++) {
-        cout << pc[i].model << " -- " << pc[i].price << endl;
+    for (int i = 0; i < computers.size(); i++) {
+        cout << computers[i].model << " -- "
+             << computers[i].price << endl;
     }
 }
 
-void PowerConf(vector<computers> &pc) {
-     if (pc.empty()) {
-        cout << "Список компьютеров пуст!";
+void showPowerfulPC(vector<Computer>& computers) {
+    if (computers.empty()) {
+        cout << "Computer catalog is empty!";
         return;
     }
+
     bool found = false;
 
-    cout << "Список мощный конфигураций:\n";
+    cout << "Powerful computer configurations:\n";
 
-    for(int i = 0; i < pc.size(); i++) {
-        if (pc[i].ram >= PowerRam) {
-            cout << i + 1 << ". " << pc[i].model << " -- " << pc[i].ram << " ОЗУ" << endl;
+    for (int i = 0; i < computers.size(); i++) {
+        if (computers[i].ram >= PowerRam) {
+            cout << i + 1 << ". "
+                 << computers[i].model << " -- "
+                 << computers[i].ram << " GB RAM" << endl;
+
             found = true;
         }
     }
 
-    if(!found) {
-        cout << "Мощных конфигураций не найдено.";
+    if (!found) {
+        cout << "No powerful configurations found.";
     }
 }
 
-void SaveToFile(vector<computers> &pc) {
+void saveToFile(vector<Computer>& computers) {
     ofstream file("computers.txt");
 
     if (!file.is_open()) {
-        cout << "Ошибка открытия файла!";
+        cout << "Error opening file!";
         return;
     }
 
-    for (int i = 0; i < pc.size(); i ++) {
-        file << "Модель: " << pc[i].model << endl;
-        file << "Процессор: " << pc[i].cpu << endl;
-        file << "Оперативная память: " << pc[i].ram << endl;
-        file << "Цена: " << pc[i].price << endl;
+    for (int i = 0; i < computers.size(); i++) {
+        file << "Model: " << computers[i].model << endl;
+        file << "Processor: " << computers[i].cpu << endl;
+        file << "RAM: " << computers[i].ram << " GB" << endl;
+        file << "Price: " << computers[i].price << endl;
     }
+
     file.close();
 
-    cout << "Список с компьютерами сохранен!";
+    cout << "Computer catalog saved successfully!";
 }
 
-
-
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
 
-    vector<computers> pc;
-    
+    vector<Computer> computers;
+
     int chooseMenu;
+
     do {
-    cout << endl;
-    cout << "===== Компьютерная техника =====" << endl;
-    cout << "1. Добавить компьютер" << endl;
-    cout << "2. Удалить компьютер" << endl;
-    cout << "3. Показать все" << endl;
-    cout << "4. Поиск по процессору" << endl;
-    cout << "5. Сортировка по цене" << endl;
-    cout << "6. Показать мощные конфигурации" << endl;
-    cout << "7. Сохранить в файл" << endl;
-    cout << "0. Выход" << endl;
-    cout << "Ваш выбор: ";
-    cin >> chooseMenu;
+        cout << endl;
+        cout << "===== Computer Catalog =====" << endl;
+        cout << "1. Add computer" << endl;
+        cout << "2. Remove computer" << endl;
+        cout << "3. Show all computers" << endl;
+        cout << "4. Search by processor" << endl;
+        cout << "5. Sort by price" << endl;
+        cout << "6. Show powerful configurations" << endl;
+        cout << "7. Save to file" << endl;
+        cout << "0. Exit" << endl;
+        cout << "Your choice: ";
 
-    if (chooseMenu < 0 || chooseMenu > 7) {
-        cout << "Вы выбрали не существующий пункт!";
-    }
-    
-    switch (chooseMenu) {
-        case 1: AddNewPC(pc); break;
-        case 2: RemovePC(pc); break;
-        case 3: ShowAllPC(pc); break;
-        case 4: SearchCPU(pc); break;
-        case 5: SortPrice(pc); break;
-        case 6: PowerConf(pc); break;
-        case 7: SaveToFile(pc); break;
-    }
+        cin >> chooseMenu;
 
+        if (chooseMenu < 0 || chooseMenu > 7) {
+            cout << "Invalid menu option!";
+        }
+
+        switch (chooseMenu) {
+            case 1: addNewPC(computers); break;
+            case 2: removePC(computers); break;
+            case 3: showAllPC(computers); break;
+            case 4: searchCPU(computers); break;
+            case 5: sortPrice(computers); break;
+            case 6: showPowerfulPC(computers); break;
+            case 7: saveToFile(computers); break;
+        }
 
     } while (chooseMenu != 0);
-    
+
 }
